@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mental Health Score Predictor</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-shape shape-one"></div>
+  <div class="bg-shape shape-two"></div>
+
+  <main class="page">
+
+    <header class="header">
+      <div class="header-icon">🧠</div>
+      <h1>Mental Health Score Predictor</h1>
+      <p class="subtitle">
+        Estimate a student's mental health score from social media habits, sleep, study load,
+        and lifestyle. Fill in the form below and submit to get an instant prediction.
+      </p>
+    </header>
+
+    <form id="predict-form" class="card" novalidate>
+
+      <!-- SECTION: Personal -->
+      <section class="form-section">
+        <h2 class="section-title"><span class="section-dot"></span>About You</h2>
+        <div class="grid">
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" step="1" value="20" required />
+            <span class="hint">10 – 100 years</span>
+            <span class="error-msg" data-for="age"></span>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <span class="error-msg" data-for="gender"></span>
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" placeholder="e.g. India, USA, Canada..." required />
+            <span class="hint">Any country name</span>
+            <span class="error-msg" data-for="country"></span>
+          </div>
+
+          <div class="field">
+            <label for="academic_level">Academic Level</label>
+            <select id="academic_level" name="academic_level" required>
+              <option value="" disabled selected>Select level</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate">Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+            <span class="error-msg" data-for="academic_level"></span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Social Media -->
+      <section class="form-section">
+        <h2 class="section-title"><span class="section-dot"></span>Social Media Habits</h2>
+        <div class="grid">
+
+          <div class="field">
+            <label for="most_used_platform">Most Used Platform</label>
+            <select id="most_used_platform" name="most_used_platform" required>
+              <option value="" disabled selected>Select platform</option>
+              <option>Facebook</option>
+              <option>LinkedIn</option>
+              <option>Instagram</option>
+              <option>Snapchat</option>
+              <option>Twitter</option>
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>LINE</option>
+              <option>KakaoTalk</option>
+              <option>VKontakte</option>
+              <option>WhatsApp</option>
+              <option>WeChat</option>
+            </select>
+            <span class="error-msg" data-for="most_used_platform"></span>
+          </div>
+
+          <div class="field">
+            <label for="purpose_of_use">Main Purpose of Use</label>
+            <select id="purpose_of_use" name="purpose_of_use" required>
+              <option value="" disabled selected>Select purpose</option>
+              <option value="Networking">Networking</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="News">News</option>
+            </select>
+            <span class="error-msg" data-for="purpose_of_use"></span>
+          </div>
+
+          <div class="field">
+            <label for="avg_daily_usage_hours">Avg. Daily Usage (hours)</label>
+            <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours"
+                   min="0" max="24" step="0.1" value="4.0" required />
+            <span class="hint">0 – 24 hours</span>
+            <span class="error-msg" data-for="avg_daily_usage_hours"></span>
+          </div>
+
+          <div class="field">
+            <label for="daily_unlocks">Daily Phone Unlocks</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" value="50" required />
+            <span class="hint">Number of unlocks per day</span>
+            <span class="error-msg" data-for="daily_unlocks"></span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Lifestyle -->
+      <section class="form-section">
+        <h2 class="section-title"><span class="section-dot"></span>Lifestyle &amp; Wellbeing</h2>
+        <div class="grid">
+
+          <div class="field">
+            <label for="study_hours">Study Hours / Day</label>
+            <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" value="3.0" required />
+            <span class="hint">0 – 24 hours</span>
+            <span class="error-msg" data-for="study_hours"></span>
+          </div>
+
+          <div class="field">
+            <label for="physical_activity_hours">Physical Activity / Day</label>
+            <input type="number" id="physical_activity_hours" name="physical_activity_hours"
+                   min="0" max="24" step="0.1" value="1.0" required />
+            <span class="hint">0 – 24 hours</span>
+            <span class="error-msg" data-for="physical_activity_hours"></span>
+          </div>
+
+          <div class="field">
+            <label for="sleep_hours_per_night">Sleep Hours / Night</label>
+            <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night"
+                   min="0" max="24" step="0.1" value="7.0" required />
+            <span class="hint">0 – 24 hours</span>
+            <span class="error-msg" data-for="sleep_hours_per_night"></span>
+          </div>
+
+          <div class="field">
+            <label for="stress_level">Stress Level</label>
+            <select id="stress_level" name="stress_level" required>
+              <option value="" disabled selected>Select stress level</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Very High">Very High</option>
+            </select>
+            <span class="error-msg" data-for="stress_level"></span>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+        <button type="submit" id="submit-btn" class="btn btn-primary">
+          <span class="btn-text">Predict My Score</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <section id="result-card" class="card result-card hidden">
+      <div class="result-top">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 160 160" class="gauge">
+            <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+            <circle class="gauge-fg" id="gauge-fg" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="gauge-center">
+            <span id="score-value">--</span>
+            <small>/ 10</small>
+          </div>
+        </div>
+        <div class="result-text">
+          <h3 id="result-title">Your Predicted Mental Health Score</h3>
+          <p id="result-desc">Fill the form and submit to see your personalized result.</p>
+          <span id="result-badge" class="badge"></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner hidden">
+      <span id="error-text"></span>
+      <button id="error-close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <footer class="footer">
+      Built for educational purposes · Not a substitute for professional mental health advice.
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
