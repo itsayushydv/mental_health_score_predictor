@@ -2,7 +2,7 @@
 // Mental Health Score Predictor — frontend logic
 // Swap API_BASE below when you deploy (e.g. to your Render URL).
 // ---------------------------------------------------------------
-const API_BASE = "http://127.0.0.1:2200";
+const API_BASE = "https://mental-health-score-predictor-ipynb.onrender.com";
 
 const form = document.getElementById('predict-form');
 const submitBtn = document.getElementById('submit-btn');
